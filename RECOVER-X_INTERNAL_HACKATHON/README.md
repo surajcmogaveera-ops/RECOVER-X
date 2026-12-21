@@ -1,76 +1,84 @@
 # RECOVER-X
 
-Autonomous dual-stage CanSat descent and recovery system  
+Conceptual dual-stage CanSat descent and recovery system  
 UVCE MARVEL · IN-SPACe CanSat 2027 internal selection
 
-## Purpose
+## Overview
 
-This workspace supports the internal concept review. RECOVER-X proposes immediate primary parachute deployment after rocket ejection, followed by an autonomous secondary descent stage near 600 m AGL. A proposed ground station would display flight state and support recovery.
+RECOVER-X explores a two-stage descent architecture within the official CanSat envelope. The project combines an editable mechanical concept, proposed sensing architecture, a conceptual flight-state model, analytical sizing, a simplified descent simulation and a read-only dashboard using simulated data.
 
-## Requirements
+This workspace supports an internal engineering review. It does not establish physical integration, flight readiness or compliance with the structural and recovery-performance requirements.
 
-The copied official problem statement is the governing source. Its requirements include
+## Architecture
+
+- **Mechanical** — A cylindrical concept reserves separate primary and secondary parachute bays and protected electronics space. Internal dimensions are assumptions and the mechanism representation is non-functional.
+- **Electronics** — ESP32 and BMP280 are proposed. The IMU, telemetry and power selections remain open. GNSS is optional.
+- **Flight-state interpretation** — Conceptual states organize observations from initialization through mission completion, with uncertainty and fault handling documented.
+- **Analysis** — Steady drag sizing and a simplified one-dimensional simulation explore descent behavior under assumptions. The primary area estimates conflict and need independent review.
+- **Ground station** — A local, read-only dashboard plays simulated sample telemetry. No hardware link has been tested.
+
+## Governing requirements
+
+The official problem statement is in 01_Documentation/Official_Problem_Statement.pdf, pp. 1–2.
 
 | Parameter | Requirement |
 |---|---|
 | Outer structure | Maximum 150 mm diameter × 400 mm height |
-| Recovery mechanism mass | Maximum 300 g for the primary parachute, secondary descent mechanism and release mechanism only |
-| Launch altitude | 1000 ± 100 m above ground level (AGL) |
-| Primary descent | Deploy immediately after rocket ejection, then descend at 15–25 m/s |
-| Secondary descent | Deploy at 600 ± 10 m AGL, then descend at 1–3 m/s |
+| Recovery mass | Maximum 300 g for primary parachute, secondary descent mechanism and release mechanism |
+| Launch altitude | 1000 ± 100 m AGL |
+| Primary descent | Immediate deployment after ejection, 20 ± 5 m/s |
+| Secondary descent | Deployment at 600 ± 10 m AGL, 1–3 m/s |
 | Structural loads | 15 G launch acceleration and 30 G shock |
-| Safety | No hazardous chemical explosives or pyrotechnic deployment |
-| Packaging | Enclose and shield electronics except sensors. Avoid sharp exterior edges. |
+| Safety | Hazardous chemical explosives and pyrotechnic deployment mechanisms prohibited |
 
-The official statement requests mechanical concepts and basic CAD, descent calculations with supporting simulations where possible, release concepts, electronics and circuit design, flight-state logic, and a ground station UI. Only sensors needed for parachute actuation require analysis for this review. Full CanSat stabilization and telemetry subsystem design are outside the stated scope.
+## Project structure
 
-## Workspace
-
-| Folder | Contents or intended work |
+| Folder | Contents |
 |---|---|
-| 01_Documentation | Copies of the official statement, engineering report and gap analysis |
-| 02_Presentation | Editable 12-slide PowerPoint and its standard-library Python builder |
-| 03_Mechanical_CAD | Reserved for CAD assembly, sections and release drawings |
-| 04_Parachute_Calculations | Reproducible steady descent sizing script and CSV |
-| 05_Electronics | Reserved for schematic, power budget and sensor decisions |
-| 06_Firmware | Reserved for embedded implementation and test records |
-| 07_Ground_Station | Reserved for dashboard implementation and evidence |
-| 08_Simulation | Simplified 1D descent model and generated CSV |
-| 09_Final_Submission | Reserved for reviewed submission files |
+| 01_Documentation | Official statement and source engineering reports |
+| 02_Presentation | [Updated review deck](02_Presentation/RECOVER-X_Review_Updated.pptx), earlier PowerPoint and its builder |
+| 03_Mechanical_CAD | FreeCAD conceptual assembly, views and design specification |
+| 04_Parachute_Calculations | Steady sizing script and results |
+| 05_Electronics | Proposed architecture, selection matrix and risks |
+| 06_Flight_State_Algorithm | Conceptual states, transitions and limitations |
+| 07_Parachute_Analysis | Calculation audit, assumptions and simulation evidence |
+| 08_Ground_Station | Read-only simulated dashboard and documentation |
+| 04_Parachute_Calculations/Descent_Simulation | Simplified numerical model and output |
+| 09_System_Integration_Review | Architecture, traceability, verification and demonstration plan |
+| 10_Final_Presentation | Slide content, secondary mechanism trade study, panel Q&A, status summary and timed script |
 
-## Current maturity
+See [PROJECT_FILE_INDEX.md](PROJECT_FILE_INDEX.md) for important files and their purposes. The earlier README is preserved as [README_LEGACY.md](README_LEGACY.md).
 
-The source reports describe a preliminary concept and analytical work. This workspace adds an editable presentation, a steady sizing script and an illustrative 1D simulation. No CAD model, electronics schematic, physical prototype, firmware or working dashboard has been produced here. No physical tests or flight qualification have been performed or evidenced. The presentation includes clearly marked spaces for future images.
+## Run the dashboard
 
-The source reports use different example masses, 0.75 kg and 1.00 kg. Actual total descending mass remains unknown. The engineering report's 215 g estimate is unverified and its budget includes items outside the official recovery-only mass limit. Weigh and classify each item before claiming compliance.
+From the project root, run the following command and open http://127.0.0.1:8000/ in a browser.
 
-### Open engineering decisions
+~~~powershell
+python -m http.server 8000 --bind 127.0.0.1 --directory 08_Ground_Station
+~~~
 
-- **Canopy area:** The earlier 0.45 m² primary figure conflicts with the 0.056 m² estimate at 1.00 kg, 20 m/s, ρ = 1.10 kg/m³ and Cd = 0.80. Under those same assumptions 0.45 m² implies about 7 m/s. Confirm the mass, density, drag coefficient and projected area definition.
-- **Opening loads:** The speed-squared ratios of 64 for 20 to 2.5 m/s and 25 for 15 to 3 m/s are steady drag comparisons under the simplified model. They are not measured shock loads or proof of 30 G compliance. Inflation dynamics, load paths, cord response and the shock test definition remain unresolved.
-- **Sensing:** The proposed BMP280 and ESP32 are candidates. The MPU6050 ±16 g range may clip at shock. Decide whether high-g measurement is required and evaluate suitable alternatives. Quantify pressure-port error and filter delay against the deployment tolerance.
-- **Mechanism:** A non-pyrotechnic latch and servo are conceptual. Review retention, release reliability, packing and power margin before selecting hardware.
+The dashboard displays simulated data. Pressure, IMU and GNSS readings are unavailable in the source sample. A separate recovery scenario illustrates synthetic coordinates using a fictional origin and assumed wind. The prototype has no actuator controls.
 
-## Run the analytical files
+## Evidence and limitations
 
-Python 3 is sufficient. From the project root, run
+| Evidence | Current interpretation |
+|---|---|
+| Conceptual | Editable CAD, proposed electronics and documented state model |
+| Analytical | Steady sizing estimates and parameter sweep |
+| Simulated | Simplified vertical trajectory and dashboard playback |
+| Physical | No physical test evidence identified |
 
-```powershell
-python 04_Parachute_Calculations/steady_sizing.py
-python 08_Simulation/illustrative_descent.py
-python 02_Presentation/build_presentation.py
-```
+The 300 g recovery-only mass has not been measured. Material properties, structural load capability, sensor calibration, power, communications and deployment reliability remain unverified. The reported 25 and 64 ratios are steady-drag comparisons and cannot establish peak shock loads.
 
-These commands regenerate the corresponding CSV or PowerPoint in place. The sizing model uses A = 2mg / (ρ Cd v²), with projected area and still air. The simulation assumes 0.75 kg, constant density and drag coefficient, instantaneous primary availability, a 600 m switch and a linear 1.5 s effective-area ramp. It omits wind, attitude, detailed inflation and structural dynamics. Its outputs are simulated estimates only and do not establish compliance.
+### Calculation baseline
 
-The presentation builder uses Python's standard library because python-pptx was unavailable. Slides use editable PowerPoint shapes and text. The package can be rebuilt without additional software.
+The local 1D simulation uses 0.75 kg descending mass, constant density of 1.10 kg/m³ and Cd of 0.80. Its sizing targets are 15 and 3 m/s. The source reports retain their own assumptions, including a variable-density case and a 1.00 kg sizing example. The local baseline is an illustrative case, not a measured vehicle mass.
 
-## Next execution steps
+The [trade study](10_Final_Presentation/SECONDARY_MECHANISM_TRADE_STUDY.md) compares candidate secondary mechanisms. The [sensing schematic](05_Electronics/PROPOSED_SENSING_SCHEMATIC.svg) records proposed sensing connections and leaves actuator circuitry for separate review.
 
-1. Confirm total mass, recovery-only mass scope, canopy assumptions and the shock verification method.
-2. Produce dimensioned CAD with separate pack bays, a smooth exterior and a reviewed load path. Check fit and mass.
-3. Complete the circuit schematic and power budget. Select sensors and verify actuator interfaces.
-4. Implement the flight-state logic and test normal, stale and invalid sensor inputs. Measure timing and altitude error.
-5. Build the dashboard with explicit simulated, recorded and live data labels and a recovery location view when available.
-6. Plan supervised packing, release and load tests under organizer-approved procedures. Record evidence and deviations before claiming a pass.
-7. Replace presentation placeholders with reviewed evidence and assemble the final submission.
+## Next steps
+
+1. Reconcile mass scope and canopy sizing assumptions.
+2. Review packaging, load paths and electronics interfaces.
+3. Select components and define a supervised verification plan.
+4. Record evidence against the requirements traceability matrix before making compliance claims.

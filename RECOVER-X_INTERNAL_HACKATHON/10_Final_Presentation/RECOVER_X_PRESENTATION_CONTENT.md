@@ -99,7 +99,7 @@ Use the following 12 slides as editable presentation copy. Keep the evidence lab
 
 **Presenter note** — At 1 kg, density 1.10 kg/m³, Cd 0.80 and 20 m/s, the report gives about 0.056 m². The local model uses 0.75 kg and 15 m/s for about 0.07432 m². The gap report uses 0.0751 m². These are separate cases. Ratios of 25 and 64 are dimensionless steady-drag ratios, not measured shock loads.
 
-**Source** — 01_Documentation/RECOVER-X_Engineering_Report.pdf, pp. 4–6; RECOVER-X_Gap_Analysis.pdf, p. 2; 07_Parachute_Analysis/PARACHUTE_ANALYSIS_AUDIT.md; 08_Simulation/illustrative_descent.py and .csv.
+**Source** — 01_Documentation/RECOVER-X_Engineering_Report.pdf, pp. 4–6; RECOVER-X_Gap_Analysis.pdf, p. 2; 07_Parachute_Analysis/PARACHUTE_ANALYSIS_AUDIT.md; 04_Parachute_Calculations/Descent_Simulation/illustrative_descent.py and .csv.
 
 ## 9. Ground station demonstration
 **Read-only playback of simulated telemetry**
@@ -146,5 +146,7 @@ Use the following 12 slides as editable presentation copy. Keep the evidence lab
 **Source** — 09_System_Integration_Review/INTEGRATION_GAP_ANALYSIS.md and ENGINEERING_VERIFICATION_MATRIX.md.
 
 ## Evidence key
+
+For the selection discussion, use the qualitative comparison in SECONDARY_MECHANISM_TRADE_STUDY.md. The local simulation uses a 0.75 kg assumed descending mass, constant density and 15 and 3 m/s sizing targets. Source-report cases retain their own assumptions. The recovery location shown in the dashboard is a separate synthetic scenario.
 
 **Conceptual** means a proposed design or representation. **Analytical** means a calculation under assumptions. **Simulated** means software-generated results. **Physical verification** requires recorded physical evidence. None was identified in the reviewed workspace.

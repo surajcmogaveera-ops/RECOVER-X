@@ -42,13 +42,13 @@ The proposed BMP280 would provide pressure observations for an estimated altitud
 
 No. The simulation uses a nominal altitude and an assumed effective-area ramp. It does not establish sensor error, actual mechanism behavior or deployment altitude. Those interfaces and verification remain pending.
 
-**Evidence** — 01_Documentation/Official_Problem_Statement.pdf, p. 2; 08_Simulation/illustrative_descent.py; 09_System_Integration_Review/ENGINEERING_VERIFICATION_MATRIX.md.
+**Evidence** — 01_Documentation/Official_Problem_Statement.pdf, p. 2; 04_Parachute_Calculations/Descent_Simulation/illustrative_descent.py; 09_System_Integration_Review/ENGINEERING_VERIFICATION_MATRIX.md.
 
 ## What did the simulation actually verify?
 
 The local 1D model produced a stored trajectory that matched an in-memory replay. Its 22,579 samples use constant density, assumed drag and an assumed 1.5 s area ramp. The last sample is above ground and is not an interpolated landing event. The gap report uses different assumptions and lacks matching source code and raw data. Neither is a physical test.
 
-**Evidence** — 07_Parachute_Analysis/SIMULATION_EVIDENCE_REGISTER.md; 08_Simulation/illustrative_descent.csv; 01_Documentation/RECOVER-X_Gap_Analysis.pdf, p. 2.
+**Evidence** — 07_Parachute_Analysis/SIMULATION_EVIDENCE_REGISTER.md; 04_Parachute_Calculations/Descent_Simulation/illustrative_descent.csv; 01_Documentation/RECOVER-X_Gap_Analysis.pdf, p. 2.
 
 ## How are structural and electrical risks handled?
 

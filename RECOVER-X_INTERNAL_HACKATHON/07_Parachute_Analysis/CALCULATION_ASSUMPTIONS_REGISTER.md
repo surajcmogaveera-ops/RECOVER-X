@@ -38,6 +38,6 @@ For the pressure example, ρ = 1.10 kg/m³ reproduces approximately 124 and 220 
 
 ## Model and timing assumptions
 
-`08_Simulation/illustrative_descent.py`, lines 5–28, uses m = 0.75 kg, ρ = 1.10 kg/m³, Cd = 0.80, g = 9.81 m/s², 1000 m initial altitude, zero initial downward speed, 0.01 s time step, 600 m nominal switch and a 1.5 s linear effective-area ramp. Areas are calculated from target speeds of 15 and 3 m/s. It uses a = g − ½ ρ Cd A v |v| / m, then updates downward speed and altitude. The stage label changes at the nominal switch, including during the ramp.
+`04_Parachute_Calculations/Descent_Simulation/illustrative_descent.py`, lines 5–28, uses m = 0.75 kg, ρ = 1.10 kg/m³, Cd = 0.80, g = 9.81 m/s², 1000 m initial altitude, zero initial downward speed, 0.01 s time step, 600 m nominal switch and a 1.5 s linear effective-area ramp. Areas are calculated from target speeds of 15 and 3 m/s. It uses a = g − ½ ρ Cd A v |v| / m, then updates downward speed and altitude. The stage label changes at the nominal switch, including during the ramp.
 
 `RECOVER-X_Gap_Analysis.pdf`, p. 3, describes illustrative sampling and confirmation counters. The stated 50 ms sampling interval and five samples correspond to 250 ms. These are example arithmetic, with no timing validation. The conceptual state documents leave thresholds and timing open. No operational control logic is adopted by this audit.

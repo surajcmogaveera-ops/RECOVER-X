@@ -7,7 +7,7 @@
 | Analytical estimates | `01_Documentation/RECOVER-X_Engineering_Report.pdf`, pp. 4–6 | Steady balance, example area, equivalent diameter, simplified ratios and environmental estimates | Measured canopy performance or peak shock |
 | Parameter sweep | `04_Parachute_Calculations/steady_sizing.py` and `steady_sizing.csv` | Reproducible numerical evaluation of the steady equation for 36 cases | Independent aerodynamic validation |
 | Reported simulation | `01_Documentation/RECOVER-X_Gap_Analysis.pdf`, p. 2, Fig. 1 | Illustrative altitude and downward speed versus time | Physical test or independently reproduced result for the report's exact case |
-| Local simulation | `08_Simulation/illustrative_descent.py` and `illustrative_descent.csv` | Reproducible 1D numerical trajectory for the code's assumptions | Measured inflation, shock, wind drift or flight performance |
+| Local simulation | `04_Parachute_Calculations/Descent_Simulation/illustrative_descent.py` and `illustrative_descent.csv` | Reproducible 1D numerical trajectory for the code's assumptions | Measured inflation, shock, wind drift or flight performance |
 | CAD concept | `03_Mechanical_CAD/RECOVER_X_Conceptual_Assembly.FCStd` and `MECHANICAL_DESIGN_SPECIFICATION.md`, §§2–4 | Spatial placeholders for the two packs | Canopy area, measured packing volume or deployment fit |
 | Physical tests | No test records identified in the reviewed workspace | No physical evidence available for this audit | Mass compliance, load capability, descent speed or reliability |
 

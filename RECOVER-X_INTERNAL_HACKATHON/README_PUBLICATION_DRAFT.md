@@ -43,7 +43,7 @@ The official problem statement is in 01_Documentation/Official_Problem_Statement
 | 06_Flight_State_Algorithm | Conceptual states, transitions and limitations |
 | 07_Parachute_Analysis | Calculation audit, assumptions and simulation evidence |
 | 08_Ground_Station | Read-only simulated dashboard and documentation |
-| 08_Simulation | Simplified numerical model and output |
+| 04_Parachute_Calculations/Descent_Simulation | Simplified numerical model and output |
 | 09_System_Integration_Review | Architecture, traceability, verification and demonstration plan |
 | 10_Final_Presentation | Twelve-slide content, panel Q&A, status summary and timed script |
 

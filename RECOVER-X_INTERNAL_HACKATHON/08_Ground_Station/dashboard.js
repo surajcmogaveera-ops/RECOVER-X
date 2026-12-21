@@ -3,13 +3,32 @@
 const el = id => document.getElementById(id);
 const canvas = el("chart");
 const ctx = canvas.getContext("2d");
-const labels = { primary: "Primary descent", secondary: "Secondary descent" };
+const labels = { primary: "PRIMARY_DESCENT", secondary: "SECONDARY_DESCENT" };
 let samples = [];
 let elapsed = 0;
 let index = -1;
 let playing = false;
 let lastFrame = null;
 const rate = 12;
+
+// Independent display scenario. These assumptions are not source GNSS measurements.
+const scenario = { originLat: 0, originLon: 0, windEastMps: 4.5, earthRadiusM: 6371000 };
+
+function renderRecovery(complete, duration) {
+  const fields = ["recovery-lat", "recovery-lon", "recovery-drift", "recovery-distance"];
+  if (!complete) {
+    fields.forEach(id => { el(id).textContent = "Unavailable"; });
+    el("recovery-note").textContent = "Available at the end of playback. This illustrative location uses a fictional launch origin and assumed eastward wind.";
+    return;
+  }
+  const drift = scenario.windEastMps * duration;
+  const lon = scenario.originLon + drift / (scenario.earthRadiusM * Math.cos(scenario.originLat * Math.PI / 180)) * 180 / Math.PI;
+  el("recovery-lat").textContent = scenario.originLat.toFixed(5) + "°";
+  el("recovery-lon").textContent = lon.toFixed(5) + "°";
+  el("recovery-drift").textContent = Math.round(drift) + " m east";
+  el("recovery-distance").textContent = Math.round(drift) + " m";
+  el("recovery-note").textContent = "SIMULATED GNSS scenario only. Fictional origin 0°, 0° and constant 4.5 m/s east wind over the model duration. The source model has no wind or GNSS data and ends above ground.";
+}
 
 function timestamp(seconds) {
   const cs = Math.round(seconds * 100);
@@ -100,13 +119,15 @@ function render() {
     index = current;
     const s = samples[index];
     el("state").textContent = labels[s.state] || "Unavailable";
+    el("state").dataset.stage = s.state;
     el("altitude").textContent = s.altitude_agl_m.toFixed(1);
     renderLog(); drawChart();
   }
   el("clock").textContent = timestamp(elapsed);
   el("progress").value = end ? elapsed / end : 0;
   el("mission").textContent = elapsed >= end ? "Playback complete" : playing ? "Playback running" : "Playback paused";
-  el("pause").textContent = playing ? "Pause" : "Resume";
+  el("pause").textContent = playing ? "Pause" : "Play";
+  renderRecovery(elapsed >= end, end);
 }
 
 function frame(now) {
@@ -130,7 +151,7 @@ el("pause").addEventListener("click", () => {
 });
 el("restart").addEventListener("click", () => {
   if (!samples.length) return;
-  elapsed = 0; playing = true; lastFrame = null; render();
+  elapsed = 0; playing = false; lastFrame = null; render();
 });
 if (typeof ResizeObserver !== "undefined") new ResizeObserver(drawChart).observe(canvas);
 else window.addEventListener("resize", drawChart);
@@ -142,7 +163,10 @@ fetch("sample_telemetry.json").then(response => {
   if (data.data_source !== "SIMULATED" || !Array.isArray(data.samples) || data.samples.length < 2)
     throw new Error("Invalid simulated sample file");
   samples = data.samples;
-  playing = true; lastFrame = null;
+  playing = false; lastFrame = null;
+  if (new URLSearchParams(window.location.search).get("preview") === "complete") {
+    elapsed = samples[samples.length - 1].elapsed_s;
+  }
   el("pause").disabled = false; el("restart").disabled = false;
   render();
   requestAnimationFrame(frame);

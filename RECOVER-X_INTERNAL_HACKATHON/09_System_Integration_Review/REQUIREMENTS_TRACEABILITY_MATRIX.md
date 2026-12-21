@@ -38,7 +38,7 @@
 | E2 | `05_Electronics/ELECTRONICS_ARCHITECTURE.md`; `05_Electronics/COMPONENT_SELECTION_MATRIX.md`; `05_Electronics/ELECTRONICS_ASSUMPTIONS_AND_RISKS.md` |
 | E3 | `04_Parachute_Calculations/steady_sizing.py` and `steady_sizing.csv`; `07_Parachute_Analysis/PARACHUTE_ANALYSIS_AUDIT.md` |
 | E4 | `06_Flight_State_Algorithm/FLIGHT_STATE_ALGORITHM.md`; `06_Flight_State_Algorithm/STATE_TRANSITION_TABLE.md`; `06_Flight_State_Algorithm/ALGORITHM_ASSUMPTIONS_AND_LIMITATIONS.md` |
-| E5 | `08_Simulation/illustrative_descent.py` and `illustrative_descent.csv`; `07_Parachute_Analysis/SIMULATION_EVIDENCE_REGISTER.md` |
+| E5 | `04_Parachute_Calculations/Descent_Simulation/illustrative_descent.py` and `illustrative_descent.csv`; `07_Parachute_Analysis/SIMULATION_EVIDENCE_REGISTER.md` |
 | E6 | `08_Ground_Station/GROUND_STATION_DESIGN.md`; `08_Ground_Station/DASHBOARD_FEATURE_SPECIFICATION.md`; `08_Ground_Station/TELEMETRY_DATA_SCHEMA.md`; `08_Ground_Station/index.html` and `sample_telemetry.json` |
 
 The engineering report and gap analysis provide supporting concepts, not authority for new requirements. See `01_Documentation/RECOVER-X_Engineering_Report.pdf`, pp. 2–10, and `01_Documentation/RECOVER-X_Gap_Analysis.pdf`, pp. 1–3.

@@ -36,7 +36,7 @@
           <div class="playback-label"><span>Simulation playback</span><strong id="clock">T+00:00.00</strong></div>
           <progress id="progress" value="0" max="1" aria-label="Simulation playback progress"></progress>
           <div class="playback-actions"><small>12× playback · display only</small>
-            <div><button id="pause" type="button" disabled>Pause</button><button id="restart" type="button" disabled>Restart</button></div>
+            <div><button id="pause" type="button" disabled>Play</button><button id="restart" type="button" disabled>Reset</button></div>
           </div>
         </div>
       </section>
@@ -45,7 +45,7 @@
         <div class="channel"><div><strong>Altitude</strong><small>Model output</small></div><span class="chip available">Simulated</span></div>
         <div class="channel"><div><strong>Pressure</strong><small>Pa · no sample</small></div><span class="chip">Unavailable</span></div>
         <div class="channel"><div><strong>IMU</strong><small>Acceleration / rotation</small></div><span class="chip">Unavailable</span></div>
-        <div class="channel"><div><strong>GNSS</strong><small>Latitude / longitude</small></div><span class="chip">Unavailable</span></div>
+        <div class="channel"><div><strong>GNSS</strong><small>Physical receiver</small></div><span class="chip">Unavailable</span></div>
         <div class="placeholder-data">
           <p><strong>IMU axes</strong><span>X — · Y — · Z —</span></p>
           <p><strong>GNSS position</strong><span>Lat — · Lon —</span></p>
@@ -53,6 +53,17 @@
         <p class="note">No IMU or GNSS measurements are present in the simulation. Hardware remains unconfirmed.</p>
       </section>
     </div>
+    <section class="panel recovery-panel" aria-labelledby="recovery-title">
+      <div class="panel-head"><div><p class="eyebrow">Playback scenario</p><h2 id="recovery-title">Post-landing recovery</h2></div>
+        <span class="tag">SIMULATED GNSS</span></div>
+      <p class="muted" id="recovery-note">Available at the end of playback. This illustrative location uses a fictional launch origin and assumed eastward wind.</p>
+      <div class="recovery-grid">
+        <div><small>Scenario latitude</small><strong id="recovery-lat">Unavailable</strong></div>
+        <div><small>Scenario longitude</small><strong id="recovery-lon">Unavailable</strong></div>
+        <div><small>Assumed wind drift</small><strong id="recovery-drift">Unavailable</strong></div>
+        <div><small>Distance from launch origin</small><strong id="recovery-distance">Unavailable</strong></div>
+      </div>
+    </section>
     <section class="panel log-panel" aria-labelledby="log-title">
       <div class="panel-head"><div><p class="eyebrow">Sample history</p><h2 id="log-title">Telemetry log</h2></div><span class="tag">SIMULATED</span></div>
       <p class="muted">Timestamps are elapsed simulation time. Most recent samples appear first.</p>

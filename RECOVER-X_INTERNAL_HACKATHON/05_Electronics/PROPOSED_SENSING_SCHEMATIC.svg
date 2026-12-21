@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-labelledby="title desc">
+  <title id="title">RECOVER-X proposed sensing connections</title>
+  <desc id="desc">Conceptual pin-level sensing and battery monitoring diagram. No actuator or release circuitry is included.</desc>
+  <rect width="1000" height="640" rx="12" fill="#f5f8fa"/>
+  <g font-family="Arial, sans-serif" fill="#18344f">
+    <text x="28" y="38" font-size="25" font-weight="bold">Proposed sensing connections</text>
+    <text x="28" y="63" font-size="15" fill="#50677a">Classic ESP32 candidate · verify board pinout and module compatibility</text>
+    <rect x="30" y="92" width="245" height="330" rx="10" fill="#10243b"/>
+    <g fill="#fff" font-size="17">
+      <text x="49" y="124" font-weight="bold" font-size="22">ESP32</text>
+      <text x="49" y="177">GPIO21 · SDA</text>
+      <text x="49" y="231">GPIO22 · SCL</text>
+      <text x="49" y="298">3.3 V logic</text>
+      <text x="49" y="355">GND</text>
+    </g>
+    <g fill="none" stroke="#007f79" stroke-width="3" stroke-linejoin="round">
+      <path d="M275 171 H690 M275 225 H660 V197 H690"/>
+      <path d="M520 171 V143 M580 225 V143"/>
+      <path d="M520 113 V95 H580 V113"/>
+      <path d="M690 171 H715 M690 197 H715"/>
+      <path d="M660 225 V288 H715 M520 171 V270 H715"/>
+      <path d="M275 349 H715"/>
+    </g>
+    <g fill="#fff" stroke="#007f79" stroke-width="2.5">
+      <rect x="511" y="113" width="18" height="30"/>
+      <rect x="571" y="113" width="18" height="30"/>
+    </g>
+    <g fill="#007f79">
+      <circle cx="520" cy="171" r="5"/>
+      <circle cx="580" cy="225" r="5"/>
+      <circle cx="660" cy="225" r="5"/>
+      <circle cx="660" cy="197" r="5"/>
+      <circle cx="660" cy="288" r="5"/>
+    </g>
+    <g font-size="14" fill="#50677a">
+      <text x="468" y="87">3.3 V</text>
+      <text x="601" y="125">4.7 kΩ each</text>
+      <text x="601" y="142">proposed pull-ups</text>
+      <text x="300" y="164">SDA</text><text x="300" y="218">SCL</text>
+      <text x="300" y="342">GND</text>
+    </g>
+    <g fill="#e2f2ef" stroke="#007f79" stroke-width="1.5">
+      <rect x="715" y="149" width="255" height="70" rx="8"/>
+      <rect x="715" y="249" width="255" height="70" rx="8"/>
+    </g>
+    <g font-size="18" font-weight="bold">
+      <text x="731" y="174">BMP280</text><text x="731" y="274">IMU · pending</text>
+    </g>
+    <g font-size="14">
+      <text x="731" y="198">SDA / SCL · I²C</text><text x="731" y="298">SDA / SCL · I²C</text>
+      <text x="731" y="350">Common GND</text>
+      <text x="300" y="390">Crossings without dots do not connect. Module supplies and addresses need review.</text>
+    </g>
+    <rect x="30" y="445" width="940" height="165" rx="10" fill="#e8eef3"/>
+    <text x="48" y="475" font-size="19" font-weight="bold">Battery monitor · proposed divider</text>
+    <g fill="none" stroke="#18344f" stroke-width="2.5">
+      <path d="M90 530 H185 M235 530 H400 M450 530 H540 M400 530 V501 H690"/>
+      <rect x="185" y="518" width="50" height="24" fill="#fff"/>
+      <rect x="400" y="518" width="50" height="24" fill="#fff"/>
+    </g>
+    <g font-size="15">
+      <text x="49" y="535">VBAT</text><text x="190" y="511">Rtop</text>
+      <text x="402" y="560">Rbottom</text><text x="547" y="535">GND</text>
+      <text x="699" y="506">GPIO34 · ADC1 candidate</text>
+      <text x="48" y="590" fill="#50677a">Choose resistor values after battery selection. Verify ADC range, scaling and calibration.</text>
+    </g>
+  </g>
+</svg>

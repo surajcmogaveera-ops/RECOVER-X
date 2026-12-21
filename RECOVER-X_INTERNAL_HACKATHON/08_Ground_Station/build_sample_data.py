@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent / "08_Simulation" / "illustrative_descent.csv"
+SOURCE = HERE.parent / "04_Parachute_Calculations/Descent_Simulation" / "illustrative_descent.csv"
 
 def build():
     with SOURCE.open(encoding="utf-8", newline="") as f:
@@ -32,7 +32,7 @@ def build():
     payload = {
         "schema_version": "1.0",
         "data_source": "SIMULATED",
-        "source_file": "08_Simulation/illustrative_descent.csv",
+        "source_file": "04_Parachute_Calculations/Descent_Simulation/illustrative_descent.csv",
         "sampling": "First row at each elapsed second, stage changes, and final row",
         "samples": samples,
     }

@@ -10,11 +10,13 @@ The dashboard presents a simple view of a recorded illustrative descent model. I
 
 The prototype uses plain HTML, CSS and JavaScript. No package installation or build service is required. The layout adapts to smaller screens and the log can scroll horizontally when needed.
 
-The dashboard reads `sample_telemetry.json`. This file contains a reduced set of rows from `../08_Simulation/illustrative_descent.csv`. The original simulation remains unchanged. The sample generator retains the first row at each elapsed second, each stage change and the final row. It does not add sensor measurements.
+The dashboard reads `sample_telemetry.json`. This file contains a reduced set of rows from `../04_Parachute_Calculations/Descent_Simulation/illustrative_descent.csv`. The sample generator retains the first row at each elapsed second, each stage change and the final row. It does not add sensor measurements.
 
-Playback runs at 12 times the model's elapsed time. Pause and restart affect the local display only. The pale chart line shows the full simulated profile for context. The darker line and marker show the samples reached in playback.
+Playback runs at 12 times the model's elapsed time. Play, pause and reset affect the local display only. The state badge changes at the source model's stage boundary. The pale chart line shows the full simulated profile for context. The darker line and marker show the samples reached in playback.
 
-The electronics architecture proposes a barometer and microcontroller, with an IMU and optional GNSS still under review. Those devices are not connected. The source model contains altitude, downward speed and stage labels. Pressure, IMU and GNSS values remain unavailable.
+The electronics architecture proposes a barometer and microcontroller, with an IMU and optional GNSS still under review. Those devices are not connected. The source model contains altitude, downward speed and stage labels. Pressure, IMU and GNSS sensor values remain unavailable.
+
+The recovery panel appears with values at playback completion. It displays a separate synthetic scenario, labeled SIMULATED GNSS. Its fictional launch origin is 0° latitude, 0° longitude. It assumes a constant 4.5 m/s eastward wind for the source model's elapsed duration. Distance is a simple local approximation of wind speed multiplied by duration. The scenario has no measured wind or GNSS input and is not part of the vertical simulation. The source ends above ground, so the panel is an illustrative end-of-playback view.
 
 ## Run locally
 
