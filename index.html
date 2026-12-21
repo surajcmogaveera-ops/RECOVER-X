@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RECOVER-X Ground Station</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">RX</span>
+      <div><strong>RECOVER-X</strong><small>UVCE MARVEL · Ground station</small></div>
+    </div>
+    <div class="badges"><span class="badge simulated">SIMULATED</span><span class="badge">READ ONLY</span></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">Internal concept review</p><h1>Mission dashboard</h1>
+      <p class="muted">Playback of an illustrative descent model. No live sensor connection.</p></div>
+      <div class="connection"><span class="dot"></span><div><small>Telemetry connection</small><strong>No hardware link</strong></div></div>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section class="metrics" aria-label="Simulated mission metrics">
+      <article class="metric"><span>Mission status</span><strong id="mission">Loading</strong><small>Playback status</small></article>
+      <article class="metric"><span>Conceptual flight state</span><strong id="state">Unavailable</strong><small>Model stage label</small></article>
+      <article class="metric"><span>Estimated altitude</span><strong><b id="altitude">—</b> <i>m AGL</i></strong><small>Simulated model altitude</small></article>
+      <article class="metric"><span>Pressure reading</span><strong>Unavailable</strong><small>No pressure in source model</small></article>
+    </section>
+    <div class="workspace">
+      <section class="panel chart-panel" aria-labelledby="trajectory-title">
+        <div class="panel-head"><div><p class="eyebrow">Trajectory</p><h2 id="trajectory-title">Altitude profile</h2></div>
+          <span class="tag">SIMULATED</span></div>
+        <canvas id="chart" role="img" aria-label="Simulated altitude versus elapsed time"></canvas>
+        <div class="playback">
+          <div class="playback-label"><span>Simulation playback</span><strong id="clock">T+00:00.00</strong></div>
+          <progress id="progress" value="0" max="1" aria-label="Simulation playback progress"></progress>
+          <div class="playback-actions"><small>12× playback · display only</small>
+            <div><button id="pause" type="button" disabled>Pause</button><button id="restart" type="button" disabled>Restart</button></div>
+          </div>
+        </div>
+      </section>
+      <section class="panel sensors" aria-labelledby="sensors-title">
+        <div class="panel-head"><div><p class="eyebrow">Data availability</p><h2 id="sensors-title">Sensor channels</h2></div></div>
+        <div class="channel"><div><strong>Altitude</strong><small>Model output</small></div><span class="chip available">Simulated</span></div>
+        <div class="channel"><div><strong>Pressure</strong><small>Pa · no sample</small></div><span class="chip">Unavailable</span></div>
+        <div class="channel"><div><strong>IMU</strong><small>Acceleration / rotation</small></div><span class="chip">Unavailable</span></div>
+        <div class="channel"><div><strong>GNSS</strong><small>Latitude / longitude</small></div><span class="chip">Unavailable</span></div>
+        <div class="placeholder-data">
+          <p><strong>IMU axes</strong><span>X — · Y — · Z —</span></p>
+          <p><strong>GNSS position</strong><span>Lat — · Lon —</span></p>
+        </div>
+        <p class="note">No IMU or GNSS measurements are present in the simulation. Hardware remains unconfirmed.</p>
+      </section>
+    </div>
+    <section class="panel log-panel" aria-labelledby="log-title">
+      <div class="panel-head"><div><p class="eyebrow">Sample history</p><h2 id="log-title">Telemetry log</h2></div><span class="tag">SIMULATED</span></div>
+      <p class="muted">Timestamps are elapsed simulation time. Most recent samples appear first.</p>
+      <div class="table-wrap"><table><thead><tr><th>Elapsed time</th><th>State</th><th>Altitude (m AGL)</th><th>Down speed (m/s)</th><th>Source</th></tr></thead>
+        <tbody id="log"><tr><td colspan="5">Waiting for simulation data.</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <footer>RECOVER-X · Concept prototype · No flight-control functions</footer>
+</body>
+</html>
