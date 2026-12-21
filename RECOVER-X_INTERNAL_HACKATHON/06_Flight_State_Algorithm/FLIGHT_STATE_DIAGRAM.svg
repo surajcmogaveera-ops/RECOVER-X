@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1020" viewBox="0 0 1120 1020" role="img" aria-labelledby="title desc">
+  <title id="title">RECOVER-X conceptual flight-state diagram</title>
+  <desc id="desc">Nine observation states progress from initialization to mission complete. A dashed alternate path allows direct recognition of primary descent when independently supported. Quality checks across all states lead to uncertain or fault review. Ground telemetry loss is tracked separately. No path commands hardware.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#008d88"/>
+    </marker>
+    <marker id="reviewArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#a65b00"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #18344f; }
+      .title { font-size: 30px; font-weight: bold; fill: white; }
+      .sub { font-size: 16px; fill: #c2d4e1; }
+      .head { font-size: 20px; font-weight: bold; }
+      .body { font-size: 16px; fill: #52687b; }
+      .state { fill: white; stroke: #9eb4c4; stroke-width: 2; }
+      .flow { fill: none; stroke: #008d88; stroke-width: 3; marker-end: url(#arrow); }
+      .check { fill: none; stroke: #a65b00; stroke-width: 2; stroke-dasharray: 6 5; }
+      .review { fill: none; stroke: #a65b00; stroke-width: 2; stroke-dasharray: 6 5; marker-end: url(#reviewArrow); }
+    </style>
+  </defs>
+  <rect width="1120" height="1020" fill="#f5f8fa"/>
+  <rect width="1120" height="94" fill="#10243b"/>
+  <rect y="90" width="1120" height="4" fill="#008d88"/>
+  <text x="34" y="42" class="title">RECOVER-X  /  Flight-state interpretation</text>
+  <text x="35" y="72" class="sub">Conceptual observation states · No hardware commands</text>
+
+  <g>
+    <rect x="75" y="126" width="450" height="66" rx="8" class="state"/>
+    <text x="93" y="153" class="head">01  Initialization</text>
+    <text x="93" y="178" class="body">Review starting context and inputs</text>
+    <rect x="75" y="218" width="450" height="66" rx="8" class="state"/>
+    <text x="93" y="245" class="head">02  Pre-launch / Standby</text>
+    <text x="93" y="270" class="body">Observe ground reference and health</text>
+    <rect x="75" y="310" width="450" height="66" rx="8" class="state"/>
+    <text x="93" y="337" class="head">03  Launch detection</text>
+    <text x="93" y="362" class="body">Assess evidence of possible launch</text>
+    <rect x="75" y="402" width="450" height="66" rx="8" class="state"/>
+    <text x="93" y="429" class="head">04  Ascent</text>
+    <text x="93" y="454" class="body">Observe a rising altitude trend</text>
+    <rect x="75" y="494" width="450" height="66" rx="8" class="state"/>
+    <text x="93" y="521" class="head">05  Apogee detection</text>
+    <text x="93" y="546" class="body">Assess the change in altitude trend</text>
+    <rect x="75" y="586" width="450" height="66" rx="8" class="state"/>
+    <text x="93" y="613" class="head">06  Primary descent</text>
+    <text x="93" y="638" class="body">Interpret the first descent phase</text>
+    <rect x="75" y="678" width="450" height="66" rx="8" class="state"/>
+    <text x="93" y="705" class="head">07  Secondary descent phase</text>
+    <text x="93" y="730" class="body">Assess evidence of a later descent phase</text>
+    <rect x="75" y="770" width="450" height="66" rx="8" class="state"/>
+    <text x="93" y="797" class="head">08  Landing detection</text>
+    <text x="93" y="822" class="body">Assess evidence of a landed condition</text>
+    <rect x="75" y="862" width="450" height="66" rx="8" fill="#18344f"/>
+    <text x="93" y="889" class="head" style="fill:white">09  Mission complete</text>
+    <text x="93" y="914" class="sub">Retain the supported end-state record</text>
+  </g>
+  <g class="flow">
+    <path d="M300 192 V217"/><path d="M300 284 V309"/>
+    <path d="M300 376 V401"/><path d="M300 468 V493"/>
+    <path d="M300 560 V585"/><path d="M300 652 V677"/>
+    <path d="M300 744 V769"/><path d="M300 836 V861"/>
+  </g>
+  <path d="M75 435 H39 V619 H74" fill="none" stroke="#008d88" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="25" y="527" class="body" transform="rotate(-90 25 527)" text-anchor="middle">Direct phase evidence</text>
+
+  <g class="check">
+    <path d="M525 159 H602 V895 H525"/>
+    <path d="M525 251 H602"/><path d="M525 343 H602"/>
+    <path d="M525 435 H602"/><path d="M525 527 H602"/>
+    <path d="M525 619 H602"/><path d="M525 711 H602"/>
+    <path d="M525 803 H602"/>
+  </g>
+  <path d="M602 340 H665" class="review"/>
+  <text x="616" y="142" class="body">Quality checks</text>
+
+  <rect x="665" y="185" width="420" height="386" rx="12" fill="#fff7e7" stroke="#c18a3e" stroke-width="2"/>
+  <text x="687" y="220" class="head">Uncertain / fault review</text>
+  <text x="687" y="250" class="body">Cross-cutting condition, not a flight phase</text>
+  <rect x="687" y="271" width="376" height="108" rx="8" fill="white" stroke="#dec49a"/>
+  <text x="703" y="298" class="head">Uncertain evidence</text>
+  <text x="703" y="324" class="body">Missing, stale or conflicting observations.</text>
+  <text x="703" y="349" class="body">Flag the last supported interpretation.</text>
+  <path d="M875 379 V399" class="review"/>
+  <rect x="687" y="401" width="376" height="105" rx="8" fill="white" stroke="#dec49a"/>
+  <text x="703" y="429" class="head">Fault review</text>
+  <text x="703" y="454" class="body">Record indicated sensor faults.</text>
+  <text x="703" y="479" class="body">Reassess only with usable evidence.</text>
+  <text x="687" y="543" class="body">No automatic recovery action is defined.</text>
+
+  <rect x="665" y="600" width="420" height="187" rx="10" fill="#e5f4f2" stroke="#78b4ad" stroke-width="2"/>
+  <text x="687" y="633" class="head">Ground telemetry</text>
+  <text x="687" y="664" class="body">A missing link is tracked at the ground station.</text>
+  <text x="687" y="690" class="body">It does not establish onboard sensor failure</text>
+  <text x="687" y="715" class="body">or the current flight phase.</text>
+  <text x="687" y="757" class="body">Show data freshness and source.</text>
+  <text x="665" y="836" class="body">Solid arrows show the nominal interpretation.</text>
+  <text x="665" y="863" class="body">Dashed paths show alternate evidence or review.</text>
+  <text x="665" y="890" class="body">The apogee label does not gate deployment.</text>
+  <path d="M35 956 H1085" stroke="#c7d5df"/>
+  <text x="35" y="987" class="body">Concept only · Thresholds and timing remain unvalidated</text>
+</svg>

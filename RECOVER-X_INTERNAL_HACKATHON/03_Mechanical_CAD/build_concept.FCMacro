@@ -1,0 +1,202 @@
+"""RECOVER-X educational geometry. Run in FreeCAD GUI. No functional release parts."""
+import os
+import traceback
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+
+ROOT = r"C:\Users\chand\OneDrive\Documents\CANSAT\RECOVER-X_INTERNAL_HACKATHON\03_Mechanical_CAD"
+LOG = os.path.join(ROOT, "build_status.txt")
+
+def log(message):
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(str(message) + "\n")
+
+def build():
+    doc = App.newDocument("RecoverXConcept")
+    doc.Label = "RECOVER-X | Conceptual assembly"
+    params = doc.addObject("Spreadsheet::Sheet", "Parameters")
+    params.Label = "Concept dimensions"
+    for cell, value in {
+        "A1":"Parameter", "B1":"Value", "C1":"Basis",
+        "A2":"Outer diameter", "B2":"150 mm", "C2":"Maximum envelope",
+        "A3":"Outer height", "B3":"400 mm", "C3":"Maximum envelope",
+        "A4":"Wall thickness", "B4":"2 mm", "C4":"Visual assumption only",
+        "A5":"Partition thickness", "B5":"3 mm", "C5":"Visual assumption only"
+    }.items():
+        params.set(cell, value)
+    for cell, alias in [("B2","OuterDiameter"),("B3","OuterHeight"),
+                        ("B4","WallThickness"),("B5","PartitionThickness")]:
+        params.setAlias(cell, alias)
+    params.setColumnWidth("A", 160)
+    params.setColumnWidth("B", 100)
+    params.setColumnWidth("C", 220)
+    doc.recompute()
+    def group(name, label):
+        obj = doc.addObject("App::DocumentObjectGroup", name)
+        obj.Label = label
+        return obj
+    enclosure = group("Enclosure", "01 | Outer enclosure")
+    storage = group("Storage", "02 | Parachute bay placeholders")
+    electronics = group("Electronics", "03 | Protected electronics")
+    placeholders = group("Placeholders", "04 | Non-functional placeholders")
+    views = group("ViewGeometry", "05 | Section view geometry")
+    exploded = group("ExplodedLinks", "06 | Exploded view links (hidden)")
+    V = App.Vector
+    colors = {
+        "shell":(0.34,0.48,0.61), "primary":(0.18,0.48,0.81),
+        "secondary":(0.10,0.66,0.60), "partition":(0.70,0.73,0.77),
+        "electronics":(0.89,0.63,0.24), "sensor":(0.67,0.40,0.78),
+        "actuator":(0.90,0.36,0.27), "retention":(0.48,0.36,0.29)
+    }
+    def style(obj, color, transparency=0):
+        obj.ViewObject.ShapeColor = colors[color]
+        obj.ViewObject.LineColor = (0.12,0.17,0.22)
+        obj.ViewObject.Transparency = transparency
+        obj.ViewObject.DisplayMode = "Flat Lines"
+    def cylinder(name, label, radius, height, z, parent, color, xy=(0,0)):
+        obj=doc.addObject("Part::Cylinder", name)
+        obj.Label=label
+        obj.Radius=radius
+        obj.Height=height
+        obj.Placement=App.Placement(V(xy[0],xy[1],z),App.Rotation())
+        parent.addObject(obj)
+        style(obj,color)
+        return obj
+    def box(name, label, dims, pos, parent, color):
+        obj=doc.addObject("Part::Box",name)
+        obj.Label=label
+        obj.Length,obj.Width,obj.Height=dims
+        obj.Placement=App.Placement(V(*pos),App.Rotation())
+        parent.addObject(obj)
+        style(obj,color)
+        return obj
+    outer=cylinder("OuterWall","Shell outer cylinder (operand)",75,400,0,enclosure,"shell")
+    outer.setExpression("Radius","Parameters.OuterDiameter / 2")
+    outer.setExpression("Height","Parameters.OuterHeight")
+    inner=cylinder("InnerTool","Shell bore (operand)",73,402,-1,enclosure,"shell")
+    inner.setExpression("Radius","Parameters.OuterDiameter / 2 - Parameters.WallThickness")
+    inner.setExpression("Height","Parameters.OuterHeight + 2 mm")
+    shell=doc.addObject("Part::Cut","Shell")
+    shell.Label="Smooth cylindrical shell"
+    shell.Base=outer
+    shell.Tool=inner
+    enclosure.addObject(shell)
+    style(shell,"shell",78)
+    bottom=cylinder("LowerCover","Lower end cover",73,2,0,enclosure,"shell")
+    top=cylinder("UpperCover","Upper end cover",73,2,398,enclosure,"shell")
+    for cover in (bottom,top):
+        cover.setExpression("Radius","Parameters.OuterDiameter / 2 - Parameters.WallThickness")
+    top.setExpression("Placement.Base.z","Parameters.OuterHeight - 2 mm")
+    p1=cylinder("LowerPartition","Electronics separation partition",72.5,3,95,storage,"partition")
+    p2=cylinder("UpperPartition","Parachute separation partition",72.5,3,240,storage,"partition")
+    for part in (p1,p2):
+        part.setExpression("Radius","Parameters.OuterDiameter / 2 - Parameters.WallThickness - 0.5 mm")
+        part.setExpression("Height","Parameters.PartitionThickness")
+    secondary=cylinder("SecondaryPack","Secondary parachute | volume placeholder",54,122,108,storage,"secondary")
+    primary=cylinder("PrimaryPack","Primary parachute | volume placeholder",54,132,251,storage,"primary")
+    ecu=box("ElectronicsCase","Protected electronics enclosure",(90,75,55),(-45,-37.5,12),electronics,"electronics")
+    sensor=box("SensorCase","Sensor enclosure | placeholder",(22,18,12),(-11,-9,70),electronics,"sensor")
+    actuator=box("ActuatorVolume","Actuator | non-functional volume",(18,20,14),(45,-10,72),placeholders,"actuator")
+    retention=box("RetentionVolume","Retention | non-functional volume",(12,15,10),(-57,-7.5,73),placeholders,"retention")
+    parts=[shell,bottom,top,p1,p2,secondary,primary,ecu,sensor,actuator,retention]
+    # Separate view-only cut. The half-space removes the negative Y side.
+    cutter=box("SectionTool","Section cutter (view only)",(180,90,420),(-90,-90,-10),views,"shell")
+    section=doc.addObject("Part::Cut","SectionShell")
+    section.Label="Longitudinal half shell | view only"
+    section.Base=shell
+    section.Tool=cutter
+    views.addObject(section)
+    style(section,"shell")
+    links=[]
+    offsets=[(-170,0,0),(0,0,-45),(0,0,260),(0,0,35),(0,0,145),
+             (0,0,85),(0,0,205),(0,0,-15),(0,0,2),(50,0,5),(-50,0,8)]
+    for n,(part,offset) in enumerate(zip(parts,offsets)):
+        link=doc.addObject("App::Link","ExplodedPart%02d"%n)
+        link.Label="Exploded | "+part.Label
+        link.LinkedObject=part
+        link.LinkTransform=True
+        link.Placement=App.Placement(V(*offset),App.Rotation())
+        exploded.addObject(link)
+        links.append(link)
+    doc.recompute()
+    def show_assembly():
+        for obj in [outer,inner,cutter,section]+links:
+            obj.Visibility=False
+        for obj in parts:
+            obj.Visibility=True
+        shell.ViewObject.Transparency=78
+        Gui.activeDocument().activeView().fitAll()
+    show_assembly()
+    Gui.activeDocument().activeView().viewIsometric()
+    Gui.activeDocument().activeView().fitAll()
+    Gui.updateGui()
+    doc.recompute()
+    view=Gui.activeDocument().activeView()
+    def capture(filename):
+        Gui.updateGui()
+        view.fitAll()
+        Gui.updateGui()
+        view.saveImage(os.path.join(ROOT,filename),1600,1200,"White")
+        log("Exported "+filename)
+    capture("Isometric_View.png")
+    view.viewFront()
+    capture("Front_View.png")
+    view.viewTop()
+    capture("Top_View.png")
+    for obj in parts+[outer,inner,cutter,section]:
+        obj.Visibility=False
+    for obj in links:
+        obj.Visibility=True
+    Gui.updateGui()
+    view.viewIsometric()
+    capture("Exploded_View.png")
+    for obj in links+[outer,inner,cutter,shell]:
+        obj.Visibility=False
+    for obj in parts[1:]:
+        obj.Visibility=True
+    section.Visibility=True
+    view.viewFront()
+    capture("Sectional_View.png")
+    # Color-keyed component diagram from the actual CAD section image.
+    from PySide import QtGui, QtCore
+    img=QtGui.QImage(os.path.join(ROOT,"Sectional_View.png"))
+    canvas=QtGui.QImage(2200,1200,QtGui.QImage.Format_RGB32)
+    canvas.fill(QtGui.QColor("#ffffff"))
+    painter=QtGui.QPainter(canvas)
+    painter.drawImage(0,0,img)
+    painter.fillRect(1550,0,650,1200,QtGui.QColor("#edf3f7"))
+    painter.setPen(QtGui.QColor("#10243b"))
+    painter.setFont(QtGui.QFont("Arial",26,QtGui.QFont.Bold))
+    painter.drawText(1590,80,"RECOVER-X")
+    painter.setFont(QtGui.QFont("Arial",19))
+    painter.drawText(1590,124,"Section component key")
+    labels=[("shell","Outer shell"),("primary","Primary pack volume"),
+            ("secondary","Secondary pack volume"),("partition","Separation partitions"),
+            ("electronics","Electronics enclosure"),("sensor","Sensor enclosure"),
+            ("actuator","Actuator placeholder"),("retention","Retention placeholder")]
+    for i,(key,label) in enumerate(labels):
+        y=190+i*105
+        rgb=colors[key]
+        painter.fillRect(1590,y,44,44,QtGui.QColor.fromRgbF(*rgb))
+        painter.setPen(QtGui.QColor("#18344f"))
+        painter.setFont(QtGui.QFont("Arial",19))
+        painter.drawText(1655,y+32,label)
+    painter.setFont(QtGui.QFont("Arial",15))
+    painter.drawText(1590,1120,"Concept only | Not to scale in key")
+    painter.end()
+    canvas.save(os.path.join(ROOT,"Labeled_Component_Diagram.png"))
+    log("Exported labeled diagram")
+    show_assembly()
+    view.viewIsometric()
+    view.fitAll()
+    Gui.updateGui()
+    # Keep the saved document in the assembly view, with alternate views hidden.
+    doc.recompute()
+    doc.saveAs(os.path.join(ROOT,"RECOVER_X_Conceptual_Assembly.FCStd"))
+    log("SUCCESS")
+
+try:
+    build()
+except Exception:
+    log(traceback.format_exc())

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">RECOVER-X conceptual electronics architecture</title>
+  <desc id="desc">Pressure, motion and optional position observations enter the proposed ESP32. Onboard software processes data for a pending telemetry module, which sends it to a proposed ground station. The unselected power system serves onboard modules. Arrows show conceptual flow only.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#008d88"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #18344f; }
+      .title { font-size: 32px; font-weight: bold; fill: white; }
+      .sub { font-size: 16px; fill: #bdd0df; }
+      .section { font-size: 15px; font-weight: bold; letter-spacing: 1.4px; fill: #52687b; }
+      .head { font-size: 21px; font-weight: bold; }
+      .body { font-size: 16px; fill: #52687b; }
+      .tag { font-size: 14px; font-weight: bold; fill: #00766f; }
+      .flow { fill: none; stroke: #008d88; stroke-width: 3; stroke-linejoin: round; marker-end: url(#arrow); }
+      .power { fill: none; stroke: #a65b00; stroke-width: 2; stroke-dasharray: 7 6; }
+    </style>
+  </defs>
+  <rect width="1200" height="780" fill="#f5f8fa"/>
+  <rect width="1200" height="94" fill="#10243b"/>
+  <rect y="90" width="1200" height="4" fill="#008d88"/>
+  <text x="36" y="43" class="title">RECOVER-X  /  Electronics architecture</text>
+  <text x="37" y="72" class="sub">UVCE MARVEL · IN-SPACe CanSat 2027 · Conceptual data flow</text>
+
+  <text x="36" y="132" class="section">ONBOARD SENSORS</text>
+  <rect x="36" y="151" width="270" height="112" rx="9" fill="white" stroke="#9eb4c4" stroke-width="2"/>
+  <text x="54" y="182" class="head">BMP280</text>
+  <text x="54" y="208" class="body">Pressure observations</text>
+  <text x="54" y="242" class="tag">Proposed</text>
+  <rect x="36" y="285" width="270" height="112" rx="9" fill="white" stroke="#9eb4c4" stroke-width="2"/>
+  <text x="54" y="316" class="head">IMU</text>
+  <text x="54" y="342" class="body">Motion observations</text>
+  <text x="54" y="376" class="tag">Model pending</text>
+  <rect x="36" y="419" width="270" height="112" rx="9" fill="white" stroke="#9eb4c4" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="54" y="450" class="head">GNSS</text>
+  <text x="54" y="476" class="body">Position if required</text>
+  <text x="54" y="510" class="tag">Optional</text>
+
+  <path d="M306 207 H329 V263 H365" class="flow"/>
+  <path d="M306 341 H365" class="flow"/>
+  <path d="M306 475 H329 V422 H365" class="flow" stroke-dasharray="7 5"/>
+
+  <text x="365" y="132" class="section">ONBOARD COMPUTING</text>
+  <rect x="365" y="151" width="315" height="380" rx="12" fill="#18344f"/>
+  <text x="387" y="190" class="head" style="fill:white">ESP32</text>
+  <text x="387" y="216" class="sub">Proposed microcontroller</text>
+  <rect x="387" y="240" width="271" height="90" rx="7" fill="#edf3f7"/>
+  <text x="403" y="272" class="head">Acquisition</text>
+  <text x="403" y="299" class="body">Read sensor observations</text>
+  <path d="M522 330 V353" class="flow"/>
+  <rect x="387" y="354" width="271" height="140" rx="7" fill="#e5f4f2"/>
+  <text x="403" y="387" class="head">Data processing</text>
+  <text x="403" y="416" class="body">Estimate state and check</text>
+  <text x="403" y="439" class="body">data quality</text>
+  <text x="403" y="472" class="tag">Onboard software</text>
+
+  <path d="M680 424 H715 V225 H752" class="flow"/>
+  <text x="752" y="132" class="section">COMMUNICATION &amp; GROUND</text>
+  <rect x="752" y="151" width="410" height="150" rx="9" fill="white" stroke="#9eb4c4" stroke-width="2"/>
+  <text x="774" y="185" class="head">Telemetry module</text>
+  <text x="774" y="216" class="body">Transfer measurements and status</text>
+  <text x="774" y="270" class="tag">Selection pending</text>
+  <path d="M957 301 V398" class="flow" stroke-dasharray="7 5"/>
+  <text x="972" y="346" class="body">Proposed link</text>
+  <rect x="752" y="399" width="410" height="152" rx="9" fill="#e5f4f2" stroke="#78b4ad" stroke-width="2"/>
+  <text x="774" y="434" class="head">Ground station</text>
+  <text x="774" y="465" class="body">Display flight information and</text>
+  <text x="774" y="489" class="body">available recovery position</text>
+  <text x="774" y="525" class="tag">Concept only</text>
+
+  <path d="M522 583 V531" class="power"/>
+  <rect x="365" y="583" width="315" height="91" rx="9" fill="#fff7e7" stroke="#c18a3e" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="385" y="615" class="head">Power &amp; regulation</text>
+  <text x="385" y="646" class="body">Pending · onboard supply</text>
+  <text x="36" y="614" class="body">Power serves onboard modules.</text>
+  <text x="36" y="638" class="body">Dashed power line is conceptual.</text>
+  <path d="M36 709 H1162" stroke="#c7d5df"/>
+  <text x="36" y="741" class="body">Arrows show information flow. Dashed data paths are conditional or unselected.</text>
+  <text x="1162" y="741" class="tag" text-anchor="end">Concept review</text>
+</svg>
